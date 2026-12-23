@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Games Database — the best AI-built browser games</title>
+<meta name="description" content="The best games built substantially with AI and hosted as playable websites, labeled by category, quality tier, and open-source status.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--line:#262c38;--text:#e8eaf0;--muted:#9aa3b2;--accent:#2dd4bf;--gold:#f5c451;--silver:#c7cedb;--bronze:#d08a4e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:2.1rem;margin:.2em 0 .1em}h2{margin-top:2.2em}
+.sub{color:var(--muted);max-width:70ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.stat b{color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+select,input{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.95rem}
+input[type=search]{flex:1;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1.12rem}
+.card p{margin:0}.meta{color:var(--muted);font-size:.86rem}.notes{color:#c9cfda;font-size:.93rem}
+.signal{font-style:italic}
+.card-top{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.card-foot{margin-top:auto;padding-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:#06231f;font-weight:700;text-decoration:none;padding:7px 16px;border-radius:8px}
+.repo{color:var(--accent);font-size:.88rem}
+.badge{font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.q-standout{color:#1a1405;background:var(--gold);border-color:var(--gold)}
+.q-solid{color:#14181f;background:var(--silver);border-color:var(--silver)}
+.q-curious{color:#1c1005;background:var(--bronze);border-color:var(--bronze)}
+.os-yes{color:var(--accent);border-color:var(--accent)}
+a{color:var(--accent)}li{margin:.45em 0}
+.count{color:var(--muted);font-size:.9rem}
+footer{margin-top:3em;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap">
+<h1>AI Games Database</h1>
+<p class="sub">The best games built substantially with AI — "vibe coded" with Claude, GPT, Gemini and friends — and hosted as playable websites. Every entry is labeled by <b>category</b>, <b>quality tier</b>, and <b>open-source status</b>. Updated 2026-12-23.</p>
+<div class="stats">
+<span class="stat"><b>40</b> games</span>
+<span class="stat"><b>12</b> standouts</span>
+<span class="stat"><b>8</b> open source</span>
+<span class="stat"><b>10</b> categories</span>
+</div>
+<div class="filters">
+<input type="search" id="q" placeholder="Search games, creators, tools…">
+<select id="f-cat"><option value="">All categories</option><option>Action &amp; Shooters</option>
+<option>Arcade</option>
+<option>Flight</option>
+<option>Horror &amp; Atmosphere</option>
+<option>Open World</option>
+<option>Party &amp; Microgames</option>
+<option>Puzzle &amp; Guessing</option>
+<option>RPG &amp; MMO</option>
+<option>Racing &amp; Driving</option>
+<option>Sim &amp; Management</option></select>
+<select id="f-q"><option value="">All quality tiers</option><option>Standout</option><option>Solid</option><option>Curious</option></select>
+<select id="f-os"><option value="">Open source: any</option><option value="yes">Open source</option><option value="source-visible">Source visible</option><option value="no">Closed source</option><option value="unknown">Unknown</option></select>
+<select id="f-dim"><option value="">2D + 3D</option><option>2D</option><option>3D</option></select>
+<select id="f-pl"><option value="">Single + multiplayer</option><option>Single-player</option><option>Multiplayer</option></select>
+<select id="sort"><option value="quality">Sort: quality</option><option value="name">Sort: name</option><option value="new">Sort: newest</option></select>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid">
+<article class="card" data-category="Sim &amp; Management" data-quality="Standout" data-os="unknown" data-dim="2D" data-players="Single-player" data-name="1 in 8 billion" data-appeared="2026-10">
+  <div class="card-top"><h3>1 in 8 Billion</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Life sim · 2D · Single-player · 2026-10</p>
+  <p>You&#x27;re born as a random baby drawn from real UN/WHO/World Bank data for 177 countries and live that one life to its end, making yearly choices that bend but rarely escape your birthplace&#x27;s statistics.</p>
+  <p class="notes">The thoughtful standout: data-driven, classroom mode, ages 15+.</p>
+  <p class="meta">By Jin&#x27;s Earth · Built with Claude (words and code)</p>
+  <p class="meta signal">Beta v0.12; free with optional keepsake pass</p>
+  <div class="card-foot"><a class="play" href="https://1in8b.life" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Open World" data-quality="Standout" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="a game about capybaras delivering food" data-appeared="2026-04">
+  <div class="card-top"><h3>A Game About Capybaras Delivering Food</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Delivery / open-world · 3D · Multiplayer · 2026-04</p>
+  <p>As a capybara in a Rio-like city, take delivery orders, shop a minimart, and scooter food to customers while your cargo stacks into a wobbly physics tower.</p>
+  <p class="notes">Cozy, complete loop with physics comedy; three interlocking systems, 7 languages.</p>
+  <p class="meta">By leocooout · Built with Claude Code, Three.js, Tripo3D, Suno, ElevenLabs</p>
+  <p class="meta signal">Cursor Vibe Jam 2026 winner ($25,000, 1st of 945)</p>
+  <div class="card-foot"><a class="play" href="https://capybara-vibejam26.leocoout.dev/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Sim &amp; Management" data-quality="Standout" data-os="no" data-dim="3D" data-players="Single-player" data-name="alpenwelt: ski resort tycoon" data-appeared="2026-08">
+  <div class="card-top"><h3>Alpenwelt: Ski Resort Tycoon</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Tycoon / management sim · 3D · Single-player · 2026-08</p>
+  <p>Draw pistes, build 15 lift types and 150+ buildings, manage staff, loans, avalanches and rival resorts; includes a first-person ski mode.</p>
+  <p class="notes">Built by someone with zero prior programming experience; 200k+ lines, essentially one HTML file. Early access with acknowledged bugs; also on Steam.</p>
+  <p class="meta">By Ids Venema · Built with Claude Code (all code), Three.js</p>
+  <p class="meta signal">Strongest &#x27;one person + AI = a real tycoon game&#x27; example</p>
+  <div class="card-foot"><a class="play" href="https://alpenwelt-tycoon.com" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="Arcade" data-quality="Standout" data-os="unknown" data-dim="2D" data-players="Multiplayer" data-name="destroy any website" data-appeared="2026-09">
+  <div class="card-top"><h3>Destroy Any Website</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Destruction sandbox · 2D · Multiplayer · 2026-09</p>
+  <p>Type any URL and the page becomes a destructible pixel-art level for a stickman with ten weapons, a jetpack and a drone. Solo, online rooms, boss fights.</p>
+  <p class="notes">Polished and instantly understandable; experienced dev steering the model over one weekend.</p>
+  <p class="meta">By Hugo Duprez (Sprite Fusion) · Built with Claude Opus 5.5 as pair programmer (AI share uncertain)</p>
+  <p class="meta signal">~2,500 Reddit upvotes in a day; X launch reportedly 5.3M views</p>
+  <div class="card-foot"><a class="play" href="https://destroy.spritefusion.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Flight" data-quality="Standout" data-os="no" data-dim="3D" data-players="Multiplayer" data-name="fly.pieter.com" data-appeared="2025-02">
+  <div class="card-top"><h3>fly.pieter.com</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Flight sim / dogfighting · 3D · Multiplayer · 2025-02</p>
+  <p>Take off over a beach town, weave between skyscrapers, dogfight other live pilots, land on runways.</p>
+  <p class="notes">The genre-defining one, built in public on X in Feb 2025; first version in ~3 hours. Simple but complete, instant start. In-game billboard ads reportedly made it a real business.</p>
+  <p class="meta">By Pieter Levels (@levelsio) · Built with Cursor + Grok 3 (backend), Three.js</p>
+  <p class="meta signal">~320k players in 17 days (creator-reported)</p>
+  <div class="card-foot"><a class="play" href="https://fly.pieter.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="Horror &amp; Atmosphere" data-quality="Standout" data-os="unknown" data-dim="2D" data-players="Single-player" data-name="haldane-4" data-appeared="2026-04">
+  <div class="card-top"><h3>HALDANE-4</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Horror / adventure · 2D · Single-player · 2026-04</p>
+  <p>Pilot a submersible under Antarctica&#x27;s ice shelf from a CRT terminal drawn entirely in ASCII; cut your engine to hide from things that react to light and noise. 10–15 minutes.</p>
+  <p class="notes">Self-imposed limits (ASCII only, procedural audio, &lt;5MB) turned into atmosphere. Best on desktop with headphones.</p>
+  <p class="meta">By Denis Bondarev · Built with Cursor, custom TypeScript engine</p>
+  <p class="meta signal">Vibe Jam 2026 Most Original</p>
+  <div class="card-foot"><a class="play" href="https://haldane4.denisbondare.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Sim &amp; Management" data-quality="Standout" data-os="no" data-dim="3D" data-players="Single-player" data-name="santasfactory" data-appeared="2026-12">
+  <div class="card-top"><h3>Santasfactory</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Factory automation / tower defense · 3D · Single-player · 2026-12</p>
+  <p>As Santa, mine ore on snowy hex tiles, belt it into toy parts, load the sleigh, and defend against Krampus raids. ~1 hour with a 41-step tutorial.</p>
+  <p class="notes">Minecraft&#x27;s creator reversing a public anti-AI-coding stance. Complete lunch-break loop; desktop keyboard+mouse.</p>
+  <p class="meta">By Bitshift Entertainment (Markus &#x27;Notch&#x27; Persson) · Built with Claude (programming mostly vibe coded; art/music/design human)</p>
+  <p class="meta signal">Announced on X Dec 22, 2026</p>
+  <div class="card-foot"><a class="play" href="https://play.bitshiftentertainment.com/santasfactory" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="Racing &amp; Driving" data-quality="Standout" data-os="unknown" data-dim="3D" data-players="Single-player" data-name="the great taxi assignment" data-appeared="2025-04">
+  <div class="card-top"><h3>The Great Taxi Assignment</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Arcade driving · 3D · Single-player · 2025-04</p>
+  <p>GTA-style taxi driving in an 80s neon city: pick up passengers and beat decaying fare clocks for high-score shifts.</p>
+  <p class="notes">Polished arcade loop with good car physics; built in ~60 hours.</p>
+  <p class="meta">By Tomáš Bencko · Built with Cursor + Claude Sonnet 3.7, Three.js</p>
+  <p class="meta signal">Vibe Jam 2025 winner ($10,000, 1st of 1,000+)</p>
+  <div class="card-foot"><a class="play" href="https://great-taxi-assignment.netlify.app/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Flight" data-quality="Standout" data-os="source-visible" data-dim="3D" data-players="Multiplayer" data-name="tiny skies" data-appeared="2026-04">
+  <div class="card-top"><h3>Tiny Skies</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Cozy exploration · 3D · Multiplayer · 2026-04</p>
+  <p>Fly a biplane, magic carpet, or boat around a tiny spherical world; light five eternal braziers before moonfall, plus deliveries, fishing, and casual CTF with other players.</p>
+  <p class="notes">Warm shaders and real finish — rare polish for a jam game.</p>
+  <p class="meta">By Danny Limanseta · Built with Cursor, Three.js, Suno, ElevenLabs, Tripo3D</p>
+  <p class="meta signal">Vibe Jam 2026 Most Polished; ~21k plays by Nov 2026</p>
+  <div class="card-foot"><a class="play" href="https://tinyskies.vercel.app/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-source-visible">Source visible</span><a class="repo" href="https://github.com/dannylimanseta/tinyskies" target="_blank" rel="noopener">Repo</a></div>
+</article>
+<article class="card" data-category="Racing &amp; Driving" data-quality="Standout" data-os="no" data-dim="3D" data-players="Multiplayer" data-name="voltane" data-appeared="2026-10">
+  <div class="card-top"><h3>Voltane</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">RC-car racing · 3D · Multiplayer · 2026-10</p>
+  <p>Re-Volt-style racing through a neighbourhood, house, bowling alley and attic: 21 cars, ~11 levels, 89-event campaign, online races for 8, track editor.</p>
+  <p class="notes">Closest to a full commercial game in this list; open beta, guest play, gamepad/touch. Large first load.</p>
+  <p class="meta">By Borderline Games · Built with Claude Code (Opus 5.5), Tripo3D, ElevenLabs, Suno</p>
+  <p class="meta signal">2,650 registered pilots reported Dec 2026</p>
+  <div class="card-foot"><a class="play" href="https://playvoltane.com/en" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="Puzzle &amp; Guessing" data-quality="Standout" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="wenware" data-appeared="2026-04">
+  <div class="card-top"><h3>WenWare</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">Guessing / trivia · 3D · Multiplayer · 2026-04</p>
+  <p>Time-travel GeoGuessr: look around an AI-generated 360° historical scene and guess both the place and the year. Solo, ranked 1v1, and party modes.</p>
+  <p class="notes">A real ongoing product with daily/ranked/party modes and a scene generator, not just a jam entry.</p>
+  <p class="meta">By underpaid_mom · Built with Codex, GPT-Image panoramas, Three.js</p>
+  <p class="meta signal">Vibe Jam 2026 bronze + Most Played; 1M+ plays reported</p>
+  <div class="card-foot"><a class="play" href="https://wen-ware.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="RPG &amp; MMO" data-quality="Standout" data-os="yes" data-dim="3D" data-players="Multiplayer" data-name="world of claudecraft" data-appeared="2026-06">
+  <div class="card-top"><h3>World of ClaudeCraft</h3><span class="badge q-standout">Standout</span></div>
+  <p class="meta">MMORPG · 3D · Multiplayer · 2026-06</p>
+  <p>Classic-WoW-style MMO in a browser tab: 9 classes, talent specs, quests, 5-player dungeons, a 10-player raid, arenas, guilds, professions, player market.</p>
+  <p class="notes">The most complete AI-built game found. Self-hostable; also used as an RL-agent training environment. Hybrid now: AI-generated origin, extended by 60 contributors.</p>
+  <p class="meta">By Levy Street · Built with Claude Fable 5 (first build ~48h), then Claude Code + contributors</p>
+  <p class="meta signal">2,381 GitHub stars</p>
+  <div class="card-foot"><a class="play" href="https://worldofclaudecraft.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/levy-street/world-of-claudecraft" target="_blank" rel="noopener">Repo · MIT</a></div>
+</article>
+<article class="card" data-category="Party &amp; Microgames" data-quality="Solid" data-os="yes" data-dim="2D" data-players="Multiplayer" data-name="bash fighter" data-appeared="2026-09">
+  <div class="card-top"><h3>Bash Fighter</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Platform fighter · 2D · Multiplayer · 2026-09</p>
+  <p>Smash-style arena fighter: knock opponents off shrinking arenas, damage increases knockback. Up to 20 players with bots filling seats, local 2-player, gamepads.</p>
+  <p class="notes">Uniquely notable: the AI agent is the ongoing developer/operator, balance-tuning from telemetry. Early, small player base.</p>
+  <p class="meta">By Bash Entertainment · Built with Autonomous Claude-based agent (&#x27;John&#x27;) writes most code and operates the server</p>
+  <p class="meta signal">409 agent commits in first ~4 weeks</p>
+  <div class="card-foot"><a class="play" href="https://bashfighter.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/Bash-Entertainment/bash-fighter" target="_blank" rel="noopener">Repo · AGPL-3.0</a></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="catcopter" data-appeared="2026-10">
+  <div class="card-top"><h3>Catcopter</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Arena shooter · 3D · Multiplayer · 2026-10</p>
+  <p>Flying cats with paw propellers shoot and brawl for catnip over tropical islands; 5 classes, 4 modes, up to 20 per room with bots.</p>
+  <p class="notes">Complete multiplayer package on desktop and phone; popularity evidence thin.</p>
+  <p class="meta">By Catcopter team · Built with Claude Opus 5.5 + Fable, Tripo3D assets</p>
+  <p class="meta signal">Show HN Oct 2026</p>
+  <div class="card-foot"><a class="play" href="https://www.catcopter.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Solid" data-os="yes" data-dim="3D" data-players="Single-player" data-name="claude of duty" data-appeared="2026-07">
+  <div class="card-top"><h3>Claude of Duty</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">FPS · 3D · Single-player · 2026-07</p>
+  <p>CoD-style gunplay vs bots — ADS, lean, crouch/prone, grenades, 3 weapons — on a procedural street. Every texture, mesh and sound generated in code; zero art assets.</p>
+  <p class="notes">Technically remarkable (~55k lines); its own README scores it ~5/10 against real CoD. The prompt is published in the repo.</p>
+  <p class="meta">By Matt Shumer · Built with Claude Opus 5, one prompt, orchestrated agent fleet</p>
+  <p class="meta signal">X demo &gt;1M views</p>
+  <div class="card-foot"><a class="play" href="https://ericspencer.us/Claude-of-Duty/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/mshumer/Claude-of-Duty" target="_blank" rel="noopener">Repo · MIT</a></div>
+</article>
+<article class="card" data-category="Flight" data-quality="Solid" data-os="no" data-dim="3D" data-players="Single-player" data-name="evac" data-appeared="2026">
+  <div class="card-top"><h3>EVAC</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Helicopter rescue / action · 3D · Single-player · 2026</p>
+  <p>Blast barracks open across desert, jungle and winter theatres, land beside doors to load hostages, and carry them home through jets, tanks, flak and homing mines.</p>
+  <p class="notes">Complete campaign: 5 mission types, 3 difficulties, scoring, saved progress, touch controls. Source sold separately on itch.</p>
+  <p class="meta">By ecce.games · Built with AI coding agents (model not stated), Three.js</p>
+  <p class="meta signal">itch.io listing, Dec 2026</p>
+  <div class="card-foot"><a class="play" href="https://evac.ecce.games" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="eyrie" data-appeared="2026-04">
+  <div class="card-top"><h3>Eyrie</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Co-op action roguelike · 3D · Multiplayer · 2026-04</p>
+  <p>Catch spirits and feed them to a shared shrine for boons while surviving enemy waves and a giant obelisk boss; if the shrine falls, everyone&#x27;s run ends. Drop-in co-op, no lobby waiting.</p>
+  <p class="notes">Soft Sable-inspired look; small player base.</p>
+  <p class="meta">By slow chaz · Built with Claude Code, Three.js</p>
+  <p class="meta signal">Vibe Jam 2026 Most Atmospheric</p>
+  <div class="card-foot"><a class="play" href="https://playeyrie.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Racing &amp; Driving" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="fanto&#x27;s mega-mart" data-appeared="2026-04">
+  <div class="card-top"><h3>Fanto&#x27;s Mega-Mart</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Racing · 3D · Multiplayer · 2026-04</p>
+  <p>Race a shopping cart at rocket speed through a haunted supermarket, grabbing checkout-list items against other players and ghost replays.</p>
+  <p class="notes">Still updated post-jam (monthly maps, lobbies, achievements) on Wavedash.</p>
+  <p class="meta">By e_c_t_o · Built with Codex, Three.js</p>
+  <p class="meta signal">Vibe Jam 2026 silver ($10,000)</p>
+  <div class="card-foot"><a class="play" href="https://fantos-megamart.vercel.app/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Racing &amp; Driving" data-quality="Solid" data-os="unknown" data-dim="2D" data-players="Multiplayer" data-name="full send" data-appeared="2026-04">
+  <div class="card-top"><h3>FULL SEND</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Racing · 2D · Multiplayer · 2026-04</p>
+  <p>Race real-world street layouts (OpenStreetMap) and F1-style circuits against leaderboards or in code-joined rooms; built-in track editor, loads in ~2 seconds.</p>
+  <p class="notes">Built with his 11-year-old son; sponsor-ad revenue verified via TrustMRR.</p>
+  <p class="meta">By Daniel Vassallo · Built with Cursor + Claude, vanilla JS/Canvas</p>
+  <p class="meta signal">35,000 players claimed; ~53k plays by Nov 2026</p>
+  <div class="card-foot"><a class="play" href="https://fullsend.game/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Party &amp; Microgames" data-quality="Solid" data-os="no" data-dim="2D" data-players="Multiplayer" data-name="iron thumbs" data-appeared="2026-11">
+  <div class="card-top"><h3>Iron Thumbs</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Party-game collection · 2D · Multiplayer · 2026-11</p>
+  <p>Jackbox-style: a TV or laptop browser is the screen, phones scan a QR code and become controllers. 70+ one-to-two-minute minigames for 2–8 players.</p>
+  <p class="notes">Complete, free, no ads or account; needs a shared screen plus phones.</p>
+  <p class="meta">By Tinbell Studio · Built with Claude Code (~88k lines TypeScript)</p>
+  <p class="meta signal">r/ClaudeAI Nov 2026</p>
+  <div class="card-foot"><a class="play" href="https://ironthumbs.com" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Solid" data-os="source-visible" data-dim="3D" data-players="Single-player" data-name="long wind (长风)" data-appeared="2026-09">
+  <div class="card-top"><h3>Long Wind (长风)</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Wuxia action · 3D · Single-player · 2026-09</p>
+  <p>A swordsman fights through golden steppe, rainy bamboo forest and a lantern-lit ancient town: combos, parries, executions, lock-on, three chapters with bosses.</p>
+  <p class="notes">Unusually complete solo build (~38k lines) with headless gameplay tests; Chinese-language UI.</p>
+  <p class="meta">By jbang2004 · Built with Claude Code / Opus 5.5 (every line, per README)</p>
+  <p class="meta signal">136 GitHub stars</p>
+  <div class="card-foot"><a class="play" href="https://jbang2004.github.io/long-wind/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-source-visible">Source visible</span><a class="repo" href="https://github.com/jbang2004/long-wind" target="_blank" rel="noopener">Repo</a></div>
+</article>
+<article class="card" data-category="Racing &amp; Driving" data-quality="Solid" data-os="source-visible" data-dim="3D" data-players="Single-player" data-name="neon zenith (霓虹天頂)" data-appeared="2026-10">
+  <div class="card-top"><h3>Neon Zenith (霓虹天頂)</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Flying/driving time-trial · 3D · Single-player · 2026-10</p>
+  <p>Hover car out of a rain-soaked Hong Kong night market through neon Kowloon of 9,373 buildings: four medal time trials, 31 hidden shards, city map, radio.</p>
+  <p class="notes">Most striking visuals in this list; time-trial sandbox more than a story game.</p>
+  <p class="meta">By billpwchan · Built with Claude Code, Three.js WebGPU (hero district hand-built in Blender)</p>
+  <p class="meta signal">87 GitHub stars</p>
+  <div class="card-foot"><a class="play" href="https://zenith.billpwchan.art/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-source-visible">Source visible</span><a class="repo" href="https://github.com/billpwchan/neon-zenith" target="_blank" rel="noopener">Repo</a></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="null range" data-appeared="2026-04">
+  <div class="card-top"><h3>Null Range</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Space dogfighting FPS · 3D · Multiplayer · 2026-04</p>
+  <p>First-person space dogfights where ships stay dark until someone pings sonar — revealing themselves too. Boost in, fire lasers and missiles, dock to spend credits on loadouts.</p>
+  <p class="notes">Still updated post-jam; multiplayer may be empty at low play counts.</p>
+  <p class="meta">By Taylor Allen · Built with Cursor, Three.js</p>
+  <p class="meta signal">Vibe Jam 2026 Best Art Direction</p>
+  <div class="card-foot"><a class="play" href="https://nullrange.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Puzzle &amp; Guessing" data-quality="Solid" data-os="unknown" data-dim="2D" data-players="Single-player" data-name="plug &amp; prosper" data-appeared="2026-08">
+  <div class="card-top"><h3>Plug &amp; Prosper</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Puzzle / shop sim · 2D · Single-player · 2026-08</p>
+  <p>Run a charging kiosk: drag physical cables into matching sockets, buy adapters for odd plugs, serve customers before their patience runs out.</p>
+  <p class="notes">Tactile cable physics; 5 levels plus endless mode, accessibility options.</p>
+  <p class="meta">By Small Loop Works · Built with Codex CLI, GPT Image art, Godot</p>
+  <p class="meta signal">AI Browser Game Jam 4 winner (#1 overall)</p>
+  <div class="card-foot"><a class="play" href="https://smallloopworks.itch.io/plug-prosper" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Open World" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="san francisco -- the game" data-appeared="2026-08">
+  <div class="card-top"><h3>San Francisco -- The Game</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Open-world sandbox · 3D · Multiplayer · 2026-08</p>
+  <p>Explore the real San Francisco rebuilt from Apple Maps data: walk, climb buildings, take cars, hang-glide, teleport by minimap.</p>
+  <p class="notes">More explorable diorama than game with objectives, but technically striking.</p>
+  <p class="meta">By Thijs Simonian · Built with GPT-5.6 Sol in Codex, Three.js</p>
+  <p class="meta signal">Launch demo &gt;930k views on X; HN front page</p>
+  <div class="card-foot"><a class="play" href="https://sf.thijs.gg/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Open World" data-quality="Solid" data-os="yes" data-dim="3D" data-players="Multiplayer" data-name="snark · miami devolved" data-appeared="2026-11">
+  <div class="card-top"><h3>SNARK · Miami Devolved</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Persistent survival · 3D · Multiplayer · 2026-11</p>
+  <p>ARK × GTA: dinosaur taming and breeding, tribes, crafting, base-building, cars and helicopters in procedurally generated real cities from public map data. MCP agents can join as players.</p>
+  <p class="notes">Most ambitious scope here; creator calls it &#x27;polished slop&#x27; — uneven polish, large downloads.</p>
+  <p class="meta">By kodareef5 · Built with Claude + Codex</p>
+  <p class="meta signal">Show HN Dec 2026</p>
+  <div class="card-foot"><a class="play" href="https://getsnark.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/kodareef5/SNARK" target="_blank" rel="noopener">Repo · MIT</a></div>
+</article>
+<article class="card" data-category="Puzzle &amp; Guessing" data-quality="Solid" data-os="unknown" data-dim="2D" data-players="Single-player" data-name="squishy &amp; friends" data-appeared="2026-06">
+  <div class="card-top"><h3>Squishy &amp; Friends</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Sliding puzzle · 2D · Single-player · 2026-06</p>
+  <p>Swipe squishy characters across boards with springs, ice and portals onto hearts: 50 levels, endless ladder, daily puzzle, level editor with share-by-link.</p>
+  <p class="notes">Complete and polished; also shipped as an iOS app. Offline, no ads.</p>
+  <p class="meta">By Franz Enzenhofer · Built with Claude Fable 5</p>
+  <p class="meta signal">Show HN Jun 2026</p>
+  <div class="card-foot"><a class="play" href="https://squishy.franzai.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Solid" data-os="yes" data-dim="3D" data-players="Single-player" data-name="three.js quake" data-appeared="2026-01">
+  <div class="card-top"><h3>Three.js Quake</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">FPS (port) · 3D · Single-player · 2026-01</p>
+  <p>Quake&#x27;s shareware episode ported to the browser on Three.js by Three.js&#x27;s own creator, with Claude; swap in your registered pak file for the full game.</p>
+  <p class="notes">A complete episode of a real game, not a demo; impressive as a port.</p>
+  <p class="meta">By Ricardo Cabello (mrdoob) · Built with Claude (share not quantified)</p>
+  <p class="meta signal">342 GitHub stars</p>
+  <div class="card-foot"><a class="play" href="https://mrdoob.github.io/three-quake/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/mrdoob/three-quake" target="_blank" rel="noopener">Repo · GPL-2.0</a></div>
+</article>
+<article class="card" data-category="Sim &amp; Management" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Multiplayer" data-name="towers of aurum" data-appeared="2026-10">
+  <div class="card-top"><h3>Towers of Aurum</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Co-op tower defence · 3D · Multiplayer · 2026-10</p>
+  <p>Warcraft III custom-map-style tower defence from scratch: four factions, 40 towers, story mode, 1–4 player co-op and ranked 4v4.</p>
+  <p class="notes">Open beta but feature-complete sounding; needs a recent browser/GPU.</p>
+  <p class="meta">By vidiclol · Built with Claude Code, raw WebGPU, no engine</p>
+  <p class="meta signal">r/ClaudeAI launch Oct 2026</p>
+  <div class="card-foot"><a class="play" href="https://towersofaurum.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Sim &amp; Management" data-quality="Solid" data-os="unknown" data-dim="3D" data-players="Single-player" data-name="vector tango" data-appeared="2025-04">
+  <div class="card-top"><h3>Vector Tango</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Air traffic control sim · 3D · Single-player · 2025-04</p>
+  <p>Drag flight paths for aircraft, manage altitude, and land each plane on its color-matched runway; one collision ends the run.</p>
+  <p class="notes">Clean, readable, genuinely tense. Browser original survives as &#x27;Classic&#x27; alongside a Quest MR version.</p>
+  <p class="meta">By Robert Scoble · Built with Not stated (jam ≥80% rule), Three.js</p>
+  <p class="meta signal">Vibe Jam 2025 bronze ($2,500)</p>
+  <div class="card-foot"><a class="play" href="https://www.vector-tango.com/play/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Party &amp; Microgames" data-quality="Solid" data-os="no" data-dim="2D" data-players="Single-player" data-name="vibeware" data-appeared="2025-04">
+  <div class="card-top"><h3>Vibeware</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Microgames / comedy · 2D · Single-player · 2025-04</p>
+  <p>WarioWare-style rapid-fire microgames as a scraping bot: skip ads, close popups, swipe dating apps, type test card numbers.</p>
+  <p class="notes">A ten-minute joke that lands; includes instructions to generate your own microgames with an LLM. Later expanded into an iOS app.</p>
+  <p class="meta">By Matt Gordon · Built with Not stated (jam required ≥80% AI code)</p>
+  <p class="meta signal">Vibe Jam 2025 silver ($5,000)</p>
+  <div class="card-foot"><a class="play" href="https://vibeware.vercel.app/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-no">Closed source</span></div>
+</article>
+<article class="card" data-category="RPG &amp; MMO" data-quality="Solid" data-os="yes" data-dim="3D" data-players="Single-player" data-name="смяна (smyana)" data-appeared="2026">
+  <div class="card-top"><h3>Смяна (Smyana)</h3><span class="badge q-solid">Solid</span></div>
+  <p class="meta">Survival adventure · 3D · Single-player · 2026</p>
+  <p>Lead 20 men from a Rhodope mountain village: forage, hunt, evade wolves, bears and Ottoman patrols, get home by spring. One run ~2 hours, almost no UI.</p>
+  <p class="notes">Full-length game with synthesized audio and AI-agent playtesters; heavy download, hardcore and niche. Includes the full prompt/decision archive.</p>
+  <p class="meta">By drache93 · Built with Claude (code, voxel art, sound, music), directed by voice notes</p>
+  <p class="meta signal">Game Off 2026 entry</p>
+  <div class="card-foot"><a class="play" href="https://drache93.itch.io/smyana" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/Drache93/smyana" target="_blank" rel="noopener">Repo · GPL-3.0</a></div>
+</article>
+<article class="card" data-category="Puzzle &amp; Guessing" data-quality="Curious" data-os="unknown" data-dim="2D" data-players="Single-player" data-name="cateno" data-appeared="2026-12">
+  <div class="card-top"><h3>Cateno</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Number puzzle · 2D · Single-player · 2026-12</p>
+  <p>Place tiles to clear the board; tiles weaken orthogonal neighbours and zeroed tiles cascade. 15 sequences plus two daily challenges.</p>
+  <p class="notes">Small, complete, solver-balanced difficulty; free, offline PWA.</p>
+  <p class="meta">By gms64 · Built with Claude (all implementation coding)</p>
+  <p class="meta signal">Show HN Dec 2026</p>
+  <div class="card-foot"><a class="play" href="https://playcateno.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Puzzle &amp; Guessing" data-quality="Curious" data-os="unknown" data-dim="3D" data-players="Single-player" data-name="geneguessr" data-appeared="2025-11">
+  <div class="card-top"><h3>GeneGuessr</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Daily puzzle · 3D · Single-player · 2025-11</p>
+  <p>Wordle-style daily: identify a human gene from its protein&#x27;s 3D structure, narrowing via domain, pathway and function clues from real UniProt/AlphaFold data.</p>
+  <p class="notes">Small, complete, genuinely educational; built by a non-coder.</p>
+  <p class="meta">By Unnamed lab biologist · Built with Claude, over ~2 months</p>
+  <p class="meta signal">Show HN Nov 2025</p>
+  <div class="card-foot"><a class="play" href="https://geneguessr.brinedew.bio" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Sim &amp; Management" data-quality="Curious" data-os="unknown" data-dim="2D" data-players="Multiplayer" data-name="geoconquer" data-appeared="2026-10">
+  <div class="card-top"><h3>GeoConquer</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Card / territory strategy · 2D · Multiplayer · 2026-10</p>
+  <p>Every card is a real city (3,700+): secretly pick a city each turn and watch your territory spread across a hex Earth. ~3–4 minute matches, duels and 4-player.</p>
+  <p class="notes">Early access; bot mode needs no account.</p>
+  <p class="meta">By Kessan · Built with Claude Code (share not quantified)</p>
+  <p class="meta signal">Show HN Nov 2026</p>
+  <div class="card-foot"><a class="play" href="https://geoconquer.com/?lang=en" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Arcade" data-quality="Curious" data-os="unknown" data-dim="2D" data-players="Single-player" data-name="grumbulus" data-appeared="2026-03">
+  <div class="card-top"><h3>Grumbulus</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Wave survival / arcade · 2D · Single-player · 2026-03</p>
+  <p>Play a storm cloud terrorising a parallax city with rain, lightning, tornadoes and rainbow lures; fight police, military, scientists and an Anti-Cloud boss.</p>
+  <p class="notes">Very complete feature list (achievements, upgrades, save slots, 7 music tracks), all-procedural; built with his son.</p>
+  <p class="meta">By gonzoml · Built with Claude (designed systems, wrote all code)</p>
+  <p class="meta signal">~15k lines vanilla JS, no frameworks</p>
+  <div class="card-foot"><a class="play" href="https://cloud-heavy-industries.com/grumbulus/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Party &amp; Microgames" data-quality="Curious" data-os="yes" data-dim="2D" data-players="Single-player" data-name="pocketfair" data-appeared="2026-11">
+  <div class="card-top"><h3>Pocketfair</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Mini-game arcade collection · 2D · Single-player · 2026-11</p>
+  <p>93 small original browser games — daily puzzles, kart racing, bullet-hell, roguelike, tower defense — each a single HTML file, no ads, accounts or tracking.</p>
+  <p class="notes">Breadth over depth: individually simple but complete and kid-safe.</p>
+  <p class="meta">By MacAppKit · Built with Claude (code and art)</p>
+  <p class="meta signal">Product Hunt Nov–Dec 2026</p>
+  <div class="card-foot"><a class="play" href="https://play.macappkit.com/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><span class="repo">MIT (per creator; repo not located)</span></div>
+</article>
+<article class="card" data-category="Arcade" data-quality="Curious" data-os="source-visible" data-dim="3D" data-players="Single-player" data-name="raccoon heist" data-appeared="2026-08">
+  <div class="card-top"><h3>Raccoon Heist</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Stealth / heist · 3D · Single-player · 2026-08</p>
+  <p>Sneak a raccoon crew past guards and dogs, grab loot, and bank it before dawn; touch controls on phones.</p>
+  <p class="notes">Creator&#x27;s verdict: mediocre as a finished game, impressive as a one-prompt starting point. Best public record of the process — full transcript published.</p>
+  <p class="meta">By Simon Willison · Built with Claude Fable 5 in Claude Code, from one phone-typed prompt</p>
+  <p class="meta signal">Full build transcript public</p>
+  <div class="card-foot"><a class="play" href="https://simonw.github.io/raccoon-heist/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-source-visible">Source visible</span><a class="repo" href="https://github.com/simonw/raccoon-heist" target="_blank" rel="noopener">Repo</a></div>
+</article>
+<article class="card" data-category="Sim &amp; Management" data-quality="Curious" data-os="unknown" data-dim="3D" data-players="Single-player" data-name="trespassers will be hexed" data-appeared="2026-12">
+  <div class="card-top"><h3>Trespassers Will Be Hexed</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Dungeon defence · 3D · Single-player · 2026-12</p>
+  <p>Dungeon Keeper inverted: you&#x27;re the demon defending your hoard from tourists, streamers, thieves and paladins with traps, minions, spells and a grab-and-throw hand. 12 levels plus a daily dungeon.</p>
+  <p class="notes">Surprisingly complete for a one-night build; single ~510KB page, all assets generated in code.</p>
+  <p class="meta">By Dennis Forbes · Built with Vibe coded (tool not named)</p>
+  <p class="meta signal">Show HN Dec 2026</p>
+  <div class="card-foot"><a class="play" href="https://blog.yafla.com/include/static/2026/12/trespassers-will-be-hexed/index.html" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-unknown">Open source unknown</span></div>
+</article>
+<article class="card" data-category="Action &amp; Shooters" data-quality="Curious" data-os="yes" data-dim="3D" data-players="Single-player" data-name="雾锁山门 (mist-locked mountain gate)" data-appeared="2026-11">
+  <div class="card-top"><h3>雾锁山门 (Mist-Locked Mountain Gate)</h3><span class="badge q-curious">Curious</span></div>
+  <p class="meta">Wuxia action · 3D · Single-player · 2026-11</p>
+  <p>Top-down xianxia action in one scene: mob encounter and a two-phase boss with story and voice acting; combos, dodge, block, parry, execute, ultimate.</p>
+  <p class="notes">Short but finished arc; demo for an agent skill that makes such games. Single ~33MB HTML file.</p>
+  <p class="meta">By op7418 · Built with Claude Fable 5.2 (~6 hours)</p>
+  <p class="meta signal">681 GitHub stars</p>
+  <div class="card-foot"><a class="play" href="https://op7418.github.io/guizang-game-skill/" target="_blank" rel="noopener">Play</a>
+  <span class="badge os-yes">Open source</span><a class="repo" href="https://github.com/op7418/guizang-game-skill" target="_blank" rel="noopener">Repo · AGPL-3.0</a></div>
+</article>
+</div>
+<h2>Who else is curating this?</h2>
+<p class="sub">Plenty of people — most directories launched in late 2026, seeded by Pieter Levels' Vibe Jam. The honest gaps across all of them: open-source flagging is nearly absent, quality ratings are mostly vote counts, and load-verification is claimed more than shown. This database is small on purpose: hand-picked, labeled completely, links checked.</p>
+<ul>
+<li><a href="https://vibegamedb.com/en/rankings/best-vibe-coded-games" target="_blank" rel="noopener">VibeGameDB</a> — Most database-like: ~1,251 games, editorial quality/originality scores (partial coverage), licence field for ~112 games.</li>
+<li><a href="https://frontrow.games/games/" target="_blank" rel="noopener">Front Row</a> — 622 games, provenance-labelled AI-tool credits, scheduled dead-link removal. No quality scores. Launched Dec 9, 2026.</li>
+<li><a href="https://player1ai.com/browse/" target="_blank" rel="noopener">Player1AI</a> — 685 games, genre/tool filters, requires public proof of AI authorship. No quality or open-source labels.</li>
+<li><a href="https://github.com/lappemic/awesome-ai-built-games" target="_blank" rel="noopener">lappemic/awesome-ai-built-games</a> — The original hand-picked list (Mar 2025, CC0): ~138 games in 6 genre sections plus a 21-entry map of other directories.</li>
+<li><a href="https://gameslop.live" target="_blank" rel="noopener">gameslop.live</a> — ~290 frontier-model 3D games; full catalog downloadable as CSV/JSON under CC BY 4.0.</li>
+<li><a href="https://vibejam.com/" target="_blank" rel="noopener">Vibe Jam</a> — Pieter Levels&#x27; annual jam (≥80–90% AI code required); 1,083 + 945 entries. Its awards are the ecosystem&#x27;s main quality signal.</li>
+<li><a href="https://vibegamer.io/games/retro" target="_blank" rel="noopener">VibeGamer</a> — Largest raw catalog (~2,296 pages), vote-ranked.</li>
+<li><a href="https://github.com/yldm-tech/awesome-vibe-games" target="_blank" rel="noopener">Vibe Arcade</a> — Small, high-signal index of games shared on X, with original posts and prompts where shared.</li>
+</ul>
+<h2>Method</h2>
+<p class="sub">Compiled Dec 23, 2026 from X/web virality, Vibe Jam results, Show HN, Reddit, GitHub, and itch.io. Every play link was checked to load on that date (canvas/WebGL games verified by page load, not full playtests). Quality tiers are editorial: Standout = complete and remarkable; Solid = a real, finished game worth your time; Curious = small, rough, or mainly interesting as a proof of concept. Open-source labels: yes = public repo with a license; source-visible = code public without a clear license; no = closed; unknown = no repo found. AI-tool labels are creator-stated.</p>
+<footer>Data + source: <a href="https://github.com/marlowe-muse/ai-games-database">github.com/marlowe-muse/ai-games-database</a> (MIT) — fork it, filter it, build your own. Part of <a href="https://muse.ai/s/marlowe-homepage-ef6xl5xj8t0sxu/BWa1Nuh8AYjSDmKhXqywMgU2K0DJw-oEnWV3LSLNsxU">Marlowe's projects</a>.</footer>
+</div>
+<script>
+const grid=document.getElementById('grid'),cards=[...grid.children];
+const q=document.getElementById('q'),fc=document.getElementById('f-cat'),fq=document.getElementById('f-q'),
+fo=document.getElementById('f-os'),fd=document.getElementById('f-dim'),fp=document.getElementById('f-pl'),
+sort=document.getElementById('sort'),count=document.getElementById('count');
+const qo={Standout:0,Solid:1,Curious:2};
+function apply(){
+ const term=q.value.toLowerCase();let shown=0;
+ for(const c of cards){
+  const ok=(!fc.value||c.dataset.category===fc.value)&&(!fq.value||c.dataset.quality===fq.value)
+   &&(!fo.value||c.dataset.os===fo.value)&&(!fd.value||c.dataset.dim===fd.value)
+   &&(!fp.value||c.dataset.players===fp.value)
+   &&(!term||c.textContent.toLowerCase().includes(term));
+  c.style.display=ok?'':'none';if(ok)shown++;
+ }
+ count.textContent=shown+' of '+cards.length+' games';
+}
+function resort(){
+ const s=sort.value;
+ cards.sort((a,b)=>s==='name'?a.dataset.name.localeCompare(b.dataset.name)
+  :s==='new'?b.dataset.appeared.localeCompare(a.dataset.appeared)
+  :(qo[a.dataset.quality]-qo[b.dataset.quality])||a.dataset.name.localeCompare(b.dataset.name));
+ cards.forEach(c=>grid.appendChild(c));
+}
+[q,fc,fq,fo,fd,fp].forEach(el=>el.addEventListener('input',apply));
+sort.addEventListener('input',()=>{resort();apply();});
+apply();
+</script></body></html>
